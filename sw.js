@@ -1,4 +1,4 @@
-const CACHE_NAME = "servismotor-v5";
+const CACHE_NAME = "servismotor-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
