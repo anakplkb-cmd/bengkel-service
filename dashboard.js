@@ -177,9 +177,9 @@
   function slideBg(s) {
     const a = hex(s.warna_awal, "#6C47FF");
     const b = hex(s.warna_akhir, "#A48BFF");
-    if (s.gambar_url && /^https:\/\//i.test(s.gambar_url)) {
+    if (s.gambar_url && (/^https:\/\//i.test(s.gambar_url) || /^data:image\/(jpeg|png);base64,/i.test(s.gambar_url))) {
       const safe = s.gambar_url.replace(/["'()\\\s]/g, "");
-      return `background-image:linear-gradient(125deg,${a}E6 0%,${b}99 100%),url("${safe}")`;
+      return `background-image:linear-gradient(125deg,${a}E6 0%,${b}99 100%),url('${safe}')`;
     }
     return `background-image:linear-gradient(125deg,${a} 0%,${b} 100%)`;
   }
@@ -277,6 +277,62 @@
     openSheet("Kelola slide dasbor", body);
   };
 
+  // Gambar slide dari perangkat: state untuk formulir yang sedang terbuka
+  let slideImg = null;
+
+  function attachSlideImage(current) {
+    const U = window.UIX;
+    slideImg = { value: current || null, changed: false };
+    const form = document.getElementById("__form");
+    if (!form) return;
+    const preview = () => (slideImg.value ? `<img src="${slideImg.value}" alt="">` : U.svg("image"));
+    const foot = form.querySelector(".sheet-foot");
+    if (foot) {
+      foot.insertAdjacentHTML("beforebegin", `
+        <div class="field img-field">
+          <label>Gambar latar dari perangkat</label>
+          <div class="img-pick">
+            <div class="img-prev">${preview()}</div>
+            <div class="img-btns">
+              <label class="btn btn-ghost btn-sm img-upload">${U.svg("upload")} Pilih dari perangkat
+                <input type="file" accept="image/*" hidden>
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" data-imgdel ${slideImg.value ? "" : "hidden"}>${U.svg("trash")} Hapus gambar</button>
+            </div>
+          </div>
+          <p class="hint">Gambar dari perangkat dipakai lebih dulu. Jika tidak ada, alamat https di atas yang dipakai.</p>
+        </div>`);
+    }
+    const refresh = () => {
+      const prev = form.querySelector(".img-prev");
+      if (prev) prev.innerHTML = preview();
+      const del = form.querySelector("[data-imgdel]");
+      if (del) del.hidden = !slideImg.value;
+    };
+    form.addEventListener("change", async (e) => {
+      if (!slideImg || !e.target || e.target.type !== "file") return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        slideImg.value = await U.resizeImage(file, 1280, 450000);
+        slideImg.changed = true;
+        refresh();
+      } catch (err) {
+        U.toast(err.message);
+      }
+      e.target.value = "";
+    });
+    form.addEventListener("click", (e) => {
+      if (slideImg && e.target.closest && e.target.closest("[data-imgdel]")) {
+        slideImg.value = null;
+        slideImg.changed = true;
+        const txt = form.querySelector('[name="gambar_url"]');
+        if (txt) txt.value = "";
+        refresh();
+      }
+    });
+  }
+
   function slideForm(row) {
     openForm({
       title: row ? "Ubah Slide" : "Slide Baru",
@@ -287,13 +343,15 @@
         { name: "tautan", label: "Tombol menuju", type: "select", value: row ? row.tautan || "" : "", options: TAUTAN.map(([v, l]) => ({ value: v, label: l })) },
         { name: "warna_awal", label: "Warna awal", type: "color", value: hex(row && row.warna_awal, "#6C47FF") },
         { name: "warna_akhir", label: "Warna akhir", type: "color", value: hex(row && row.warna_akhir, "#A48BFF") },
-        { name: "gambar_url", label: "Gambar latar (opsional, alamat https)", value: row ? row.gambar_url || "" : "", placeholder: "https://..." },
+        { name: "gambar_url", label: "Atau alamat gambar https (opsional)", value: row && /^https:/i.test(row.gambar_url || "") ? row.gambar_url : "", placeholder: "https://..." },
         { name: "urutan", label: "Urutan tampil", type: "number", min: 1, value: row ? row.urutan : (S.data.banner_slides || []).length + 1 },
         { name: "aktif", label: "Tampilkan di dasbor", type: "checkbox", value: row ? !!row.aktif : true }
       ],
       onSubmit: async (v) => {
-        const gambar = (v.gambar_url || "").trim();
-        if (gambar && !/^https:\/\//i.test(gambar)) throw new Error("Alamat gambar harus diawali https://");
+        const teks = (v.gambar_url || "").trim();
+        if (teks && !/^https:\/\//i.test(teks)) throw new Error("Alamat gambar harus diawali https://");
+        // Gambar dari perangkat dipakai lebih dulu, lalu alamat https, lalu tanpa gambar
+        const gambar = slideImg && slideImg.changed ? slideImg.value : (teks || (slideImg && slideImg.value) || null);
         const data = {
           judul: v.judul.trim(),
           subjudul: (v.subjudul || "").trim() || null,
@@ -306,10 +364,12 @@
         };
         if (row) await DB.update("banner_slides", row.id, data);
         else await DB.insert("banner_slides", data);
+        slideImg = null;
         toast("Slide disimpan");
         await reload(["banner_slides"]);
       }
     });
+    attachSlideImage(row ? row.gambar_url : null);
   }
 
   ACT.slideNew = () => { closeSheets(); slideForm(null); };
@@ -428,7 +488,7 @@
     }).join("");
 
     const hari = fdate(new Date());
-    return topbar(sapa + ", " + (S.session.nama || "Admin"), "Dasbor · " + hari, `<div class="avatar">${esc(ini(S.session.nama))}</div>`) +
+    return topbar("Hai, Admin", sapa + " · " + hari, `<div class="avatar">${esc(ini(S.session.nama))}</div>`) +
       sliderHtml() +
       sectionHead("Menu cepat") +
       `<div class="service-grid">${quickHtml}</div>` +
