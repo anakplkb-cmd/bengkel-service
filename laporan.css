@@ -1,0 +1,35 @@
+/* =====================================================
+   CETAK LAPORAN (PDF): tampilan pratinjau dan halaman A4
+   Dimuat setelah etalase.css
+   ===================================================== */
+
+.rpt { color: #111827; font-size: 12px; line-height: 1.45; background: #fff; }
+.rpt-stage { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; overflow-x: auto; max-height: 52vh; }
+
+.rpt-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid #111827; padding-bottom: 10px; margin-bottom: 12px; }
+.rpt-brand { font-size: 16px; font-weight: 800; }
+.rpt-title { font-size: 15px; font-weight: 800; }
+.rpt-right { text-align: right; }
+.rpt-sub { color: #4B5563; font-size: 11px; }
+
+.rpt-kpi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.rpt-kpi div { border: 1px solid #D1D5DB; border-radius: 8px; padding: 8px 10px; }
+.rpt-kpi span { display: block; font-size: 10.5px; color: #4B5563; }
+.rpt-kpi b { font-size: 13px; }
+
+.rpt h3 { font-size: 12.5px; margin: 14px 0 6px; }
+.rpt table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.rpt th, .rpt td { border-bottom: 1px solid #E5E7EB; padding: 5px 6px; text-align: left; vertical-align: top; }
+.rpt th { background: #F3F4F6; font-weight: 700; }
+.rpt .r { text-align: right; white-space: nowrap; }
+.rpt .warn { color: #B91C1C; font-weight: 700; }
+.rpt-foot { margin-top: 16px; font-size: 10px; color: #6B7280; text-align: center; }
+
+/* Halaman cetak: hanya laporan yang tampil (lihat aturan @media print di auth.css) */
+@media print {
+  .rpt-stage { border: none; max-height: none; padding: 0; overflow: visible; }
+  .rpt { font-size: 10.5pt; }
+  .rpt table { font-size: 10pt; }
+  .rpt tr { break-inside: avoid; }
+  .rpt h3 { break-after: avoid; }
+}
