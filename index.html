@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Servis Motor &amp; Sparepart</title>
+  <meta name="description" content="Aplikasi servis motor dan pengadaan sparepart">
+  <meta name="theme-color" content="#6C47FF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ServisMotor">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="scan.css">
+  <link rel="stylesheet" href="etalase.css">
+</head>
+<body style="margin:0;background:#F5F6FA">
+  <div id="app">
+    <div class="splash">
+      <img src="icon-192.png" alt="">
+      <div class="spinner"></div>
+      <div class="splash-text">Memuat aplikasi...</div>
+    </div>
+  </div>
+
+  <!-- Library Supabase (dipakai saat IS_PREVIEW = false) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="db.js"></script>
+  <script src="icons.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+  <script src="screens.js"></script>
+  <script src="pages.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="nota.js"></script>
+  <script src="settings.js"></script>
+  <script src="scanner.js"></script>
+  <script src="opname.js"></script>
+  <script src="barcode.js"></script>
+  <script src="etalase.js"></script>
+  <script>
+    // Daftarkan service worker agar aplikasi bisa di-install dan kerangkanya tetap tersedia saat offline
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

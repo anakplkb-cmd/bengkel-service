@@ -1,0 +1,149 @@
+/* =====================================================
+   LAYAR MASUK, LOADING, PENGATURAN, DAN CETAK NOTA (58 mm / 80 mm)
+   Dimuat setelah styles.css
+   ===================================================== */
+[hidden] { display: none !important; }
+
+/* ---------- Loading global (bar tipis di atas layar) ---------- */
+.g-loader { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 1000010; opacity: 0; transition: opacity .2s ease; pointer-events: none; overflow: hidden; background: rgba(108, 71, 255, .12); }
+.g-loader.on { opacity: 1; }
+.g-loader-bar { height: 100%; width: 35%; border-radius: 3px; background: linear-gradient(90deg, #6C47FF, #A48BFF); animation: gl 1.05s ease-in-out infinite; }
+@keyframes gl { 0% { transform: translateX(-110%); } 100% { transform: translateX(320%); } }
+
+/* Layar pembuka saat aplikasi pertama dimuat */
+.splash { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #F5F6FA; }
+.splash img { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 12px 30px rgba(108, 71, 255, .35); }
+.splash .spinner { width: 26px; height: 26px; margin: 0; }
+.splash-text { font-size: 13px; font-weight: 700; color: #475569; }
+
+.spin-sm { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.btn-lg { padding: 13px 18px; font-size: 15px; border-radius: 14px; }
+.btn-lg:disabled { opacity: .8; cursor: progress; }
+.file-btn { cursor: pointer; }
+
+/* ---------- Identitas di sidebar & menu ---------- */
+.brand-mark { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, var(--primary), #8F6BFF); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+.brand-mark svg { width: 21px; height: 21px; }
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.brand-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.side-user { margin-top: auto; display: none; }
+
+/* ---------- Layar masuk ---------- */
+.auth { flex: 1; display: flex; flex-direction: column; overflow-y: auto; background: #F5F6FA; -webkit-overflow-scrolling: touch; }
+.auth-hero { position: relative; overflow: hidden; color: #fff; padding: 28px 22px 70px; background: linear-gradient(135deg, #5B36F0 0%, #7F5CFF 58%, #9B7BFF 100%); }
+.auth-hero::before { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; background: rgba(255, 255, 255, .08); right: -130px; top: -140px; }
+.auth-hero::after { content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%; background: rgba(255, 255, 255, .06); left: -90px; bottom: -120px; }
+.auth-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
+.auth-logo { width: 58px; height: 58px; border-radius: 18px; background: #fff; color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; box-shadow: 0 10px 24px rgba(15, 23, 42, .22); }
+.auth-logo svg { width: 27px; height: 27px; }
+.auth-logo-img { width: 100%; height: 100%; object-fit: contain; padding: 4px; background: #fff; }
+.auth-name { font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+.auth-tag { font-size: 12px; opacity: .88; margin-top: 3px; }
+.auth-points { display: none; }
+.auth-foot { display: none; }
+
+.auth-main { position: relative; z-index: 2; margin: -48px 16px 0; display: flex; flex-direction: column; padding-bottom: 22px; }
+.auth-card { background: #fff; border-radius: 24px; padding: 24px 20px 22px; border: 1px solid #E7EAF0; box-shadow: 0 18px 50px rgba(15, 23, 42, .14); }
+.auth-card-head h1 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+.auth-card-head p { font-size: 13px; color: #475569; margin-top: 4px; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #F2F4F8; border-radius: 14px; padding: 4px; margin: 18px 0 14px; }
+.auth-tabs button { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px; border-radius: 11px; font-weight: 700; font-size: 13.5px; color: #475569; transition: background .2s, color .2s, box-shadow .2s; }
+.auth-tabs button svg { width: 16px; height: 16px; }
+.auth-tabs button.on { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(15, 23, 42, .12); }
+.auth-quick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; font-size: 11.5px; color: #94A3B8; font-weight: 700; }
+.auth-quick button { padding: 6px 11px; border-radius: 999px; border: 1px dashed #A48BFF; color: var(--primary); background: #F0ECFF; font-weight: 700; font-size: 12px; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-field { display: flex; flex-direction: column; gap: 6px; }
+.auth-field > span { font-size: 12.5px; font-weight: 700; color: #334155; }
+.auth-input { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 6px 0 14px; border: 1px solid #E2E8F0; border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.auth-input:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(108, 71, 255, .12); }
+.auth-input > svg { width: 18px; height: 18px; color: #94A3B8; flex-shrink: 0; }
+.auth-input input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 15px; padding: 13px 0; color: #0F172A; }
+.auth-input input::placeholder { color: #B6C2D2; }
+.auth-eye { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #64748B; flex-shrink: 0; }
+.auth-eye:hover { background: #F2F4F8; }
+.auth-eye svg { width: 18px; height: 18px; }
+.auth-err { display: flex; align-items: flex-start; gap: 8px; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
+.auth-copy { text-align: center; font-size: 11.5px; color: #94A3B8; margin-top: 18px; font-weight: 600; }
+
+@media (min-width: 900px) {
+  #app:has(> .auth) { flex-direction: column; }
+  .auth { flex-direction: row; overflow: hidden; }
+  .auth-hero { flex: 0 0 46%; display: flex; flex-direction: column; justify-content: space-between; padding: 56px; border-radius: 0; }
+  .auth-logo { width: 74px; height: 74px; border-radius: 22px; }
+  .auth-logo svg { width: 34px; height: 34px; }
+  .auth-name { font-size: 28px; }
+  .auth-tag { font-size: 14px; }
+  .auth-points { display: flex; flex-direction: column; gap: 14px; list-style: none; position: relative; z-index: 1; margin-top: 40px; }
+  .auth-points li { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; }
+  .auth-points li svg { width: 20px; height: 20px; padding: 9px; box-sizing: content-box; border-radius: 12px; background: rgba(255, 255, 255, .16); flex-shrink: 0; }
+  .auth-foot { display: block; position: relative; z-index: 1; font-size: 12px; opacity: .8; }
+  .auth-main { flex: 1; margin: 0; position: relative; justify-content: center; align-items: center; padding: 48px 32px; }
+  .auth-card { width: 100%; max-width: 420px; padding: 34px 32px 30px; border-radius: 28px; }
+  .auth-card-head h1 { font-size: 26px; }
+  .auth-copy { position: absolute; bottom: 18px; left: 0; right: 0; margin: 0; }
+  .side-user { display: flex; }
+}
+
+/* ---------- Sidebar desktop: pengguna aktif ---------- */
+.side-user { align-items: center; gap: 10px; padding: 12px 10px; border-top: 1px solid var(--line); }
+.su-info { min-width: 0; }
+.su-name { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.su-role { font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
+.sidebar .brand { min-width: 0; }
+
+/* ---------- Pengaturan bengkel ---------- */
+.set-logo { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
+.logo-box { width: 96px; height: 96px; flex-shrink: 0; border-radius: 22px; background: #F2F4F8; border: 1px dashed #CBD5E1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.logo-box img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.logo-ph svg { width: 32px; height: 32px; color: #94A3B8; }
+.set-logo-info { min-width: 0; }
+.set-logo-info h4 { font-size: 15px; font-weight: 800; }
+.set-logo-info p { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+.set-logo-info small { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.set-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.set-form { display: flex; flex-direction: column; }
+.set-form textarea.input { min-height: 64px; }
+
+/* ---------- Cetak nota ---------- */
+.paper-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.pp { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 16px; text-align: left; background: #fff; transition: border-color .2s, background .2s, box-shadow .2s; }
+.pp b { font-size: 15px; font-weight: 800; }
+.pp span { font-size: 11.5px; color: var(--ink-2); }
+.pp.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(108, 71, 255, .12); }
+.nota-stage { background: #F2F4F8; border-radius: 16px; padding: 14px 10px; display: flex; justify-content: center; max-height: 50vh; overflow: auto; }
+.hint { font-size: 11.5px; color: #64748B; margin-top: 10px; text-align: center; }
+
+/* Struk: tampilan layar (pratinjau) dan cetak. Lebar 80 mm dan 58 mm sesuai kertas thermal. */
+.receipt { background: #fff; color: #000; font-family: "Courier New", ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.35; margin: 0 auto; }
+.receipt.p80 { width: 80mm; padding: 4mm 4mm; }
+.receipt.p58 { width: 58mm; padding: 3mm 3mm; font-size: 10px; }
+.nota-stage .receipt { box-shadow: 0 2px 10px rgba(15, 23, 42, .14); border-radius: 4px; flex-shrink: 0; }
+.r-logo { text-align: center; margin-bottom: 2mm; }
+.r-logo img { max-width: 30mm; max-height: 22mm; }
+.receipt.p58 .r-logo img { max-width: 24mm; max-height: 16mm; }
+.r-head { text-align: center; }
+.r-name { font-weight: 700; font-size: 1.2em; text-transform: uppercase; word-break: break-word; }
+.r-sep { border-top: 1px dashed #000; margin: 2mm 0; }
+.r-title { text-align: center; font-weight: 700; letter-spacing: .06em; margin: 1mm 0 2mm; }
+.rc { text-align: center; word-break: break-word; }
+.small { font-size: .9em; }
+.rl { display: flex; justify-content: space-between; gap: 3mm; }
+.rl > span:first-child { flex-shrink: 0; }
+.rl > span:last-child { text-align: right; word-break: break-word; min-width: 0; }
+.ri { margin-bottom: 1.5mm; }
+.ri-name { font-weight: 700; word-break: break-word; }
+.rl.sub { padding-left: 2mm; }
+.r-total { font-weight: 700; font-size: 1.15em; margin: 1mm 0; }
+.r-foot { margin-top: 2mm; white-space: pre-line; }
+.r-feed { height: 8mm; }
+
+
+#print-root { display: none; }
+@media print {
+  html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
+  #app, .g-loader, .toast, .overlay { display: none !important; }
+  #print-root { display: block !important; position: static !important; }
+  #print-root .receipt { box-shadow: none !important; margin: 0 !important; }
+  #print-root .r-logo img { filter: grayscale(1) contrast(1.25); }
+}

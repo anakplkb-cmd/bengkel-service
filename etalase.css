@@ -1,0 +1,91 @@
+/* =====================================================
+   KASIR ETALASE: katalog produk, keranjang, pembayaran, dan gambar produk
+   Dimuat setelah scan.css
+   ===================================================== */
+
+.et-wrap { padding-bottom: 150px; }
+
+/* Tab Jual / Riwayat */
+.et-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #EEF0F6; border-radius: 16px; padding: 4px; margin-bottom: 12px; }
+.et-tabs button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 12px; font-weight: 700; font-size: 13.5px; color: var(--ink-2); }
+.et-tabs button svg { width: 17px; height: 17px; }
+.et-tabs button.on { background: #fff; color: var(--primary); box-shadow: 0 2px 8px rgba(17, 24, 39, .08); }
+
+/* Ringkasan hari ini */
+.et-stat { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; font-size: 12.5px; color: var(--ink-2); }
+.et-stat span { font-weight: 600; }
+.et-stat b { color: var(--ink); font-weight: 800; font-size: 13.5px; }
+.et-stat b + b { margin-left: auto; color: var(--primary); }
+
+.et-chips { margin-top: 10px; margin-bottom: 12px; }
+
+/* Katalog */
+.et-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .et-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .et-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.et-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(17, 24, 39, .04); }
+.et-img { position: relative; aspect-ratio: 1 / 1; background: linear-gradient(160deg, #F4F1FF, #E9E3FF); display: flex; align-items: center; justify-content: center; }
+.et-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.et-ph { color: var(--primary); opacity: .55; }
+.et-ph svg { width: 44px; height: 44px; }
+.et-badge { position: absolute; top: 8px; right: 8px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(108, 71, 255, .35); }
+.et-card.is-out .et-img img { filter: grayscale(1); opacity: .5; }
+.et-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.et-cat { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.et-name { font-size: 13.5px; font-weight: 700; line-height: 1.3; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; }
+.et-price { font-size: 15px; font-weight: 800; color: var(--primary); letter-spacing: -.01em; }
+.et-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; }
+.et-stok { font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.et-stok.warn { color: #B45309; }
+.et-stok.bad { color: var(--danger); }
+.et-add { width: 38px; height: 38px; border-radius: 14px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(108, 71, 255, .28); }
+.et-add svg { width: 18px; height: 18px; }
+.et-add:disabled { background: #E5E7EB; color: #9CA3AF; box-shadow: none; }
+
+/* Bilah keranjang melayang di atas menu bawah */
+.et-bar { position: fixed; left: 12px; right: 12px; bottom: 92px; z-index: 9; display: flex; align-items: center; gap: 12px; background: var(--ink); color: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: 0 14px 30px rgba(17, 24, 39, .3); text-align: left; }
+.et-bar-l { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; opacity: .9; }
+.et-bar-l svg { width: 18px; height: 18px; }
+.et-bar b { margin-left: auto; font-size: 15px; font-weight: 800; }
+.et-bar-go { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; background: var(--primary); border-radius: 12px; padding: 8px 12px; }
+.et-bar-go svg { width: 16px; height: 16px; }
+@media (min-width: 900px) { .et-bar { bottom: 20px; left: auto; right: 24px; width: min(440px, calc(100vw - 48px)); } }
+
+/* Keranjang dan pembayaran */
+.et-sheet { max-height: 92vh; overflow: auto; }
+.et-line { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.et-line-img { width: 52px; height: 52px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+.et-line-img img { width: 100%; height: 100%; object-fit: cover; }
+.et-line-img svg { width: 22px; height: 22px; }
+.et-line-main { flex: 1; min-width: 0; }
+.et-line-name { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+.et-line-sub { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.et-line-end { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.et-line-sum { font-size: 13px; font-weight: 800; }
+.et-stepper { display: flex; align-items: center; gap: 4px; background: #F3F4F8; border-radius: 12px; padding: 3px; }
+.et-stepper button { width: 30px; height: 30px; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.et-stepper button svg { width: 15px; height: 15px; }
+.et-stepper button:disabled { opacity: .4; }
+.et-stepper b { min-width: 26px; text-align: center; font-size: 14px; }
+
+.et-pay { padding-top: 8px; display: flex; flex-direction: column; gap: 12px; }
+.et-metode { display: flex; gap: 8px; flex-wrap: wrap; }
+.et-total, .et-kembali { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: #F7F8FC; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.et-total b { font-size: 17px; color: var(--ink); }
+.et-kembali b { font-size: 17px; color: #15803D; }
+.et-kembali.bad b { color: var(--danger); }
+.et-bayar { display: flex; gap: 8px; }
+.et-bayar input { flex: 1; min-width: 0; }
+
+/* Gambar produk di formulir sparepart dan detail */
+.img-pick { display: flex; gap: 12px; align-items: center; }
+.img-prev { width: 88px; height: 88px; border-radius: 18px; background: linear-gradient(160deg, #F4F1FF, #E9E3FF); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; color: var(--primary); }
+.img-prev img { width: 100%; height: 100%; object-fit: cover; }
+.img-prev svg { width: 32px; height: 32px; opacity: .6; }
+.img-btns { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.img-upload { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.img-upload svg { width: 16px; height: 16px; }
+.sp-hero { width: 100%; height: 200px; object-fit: cover; border-radius: 18px; margin-bottom: 12px; background: var(--primary-soft); display: block; }
+.thumb-img { padding: 0; overflow: hidden; }
+.thumb-img img { width: 100%; height: 100%; object-fit: cover; display: block; }

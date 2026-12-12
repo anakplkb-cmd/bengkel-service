@@ -1,0 +1,37 @@
+/* =====================================================
+   PEMINDAI BARCODE, STOK OPNAME, DAN TOMBOL SCAN
+   Dimuat setelah auth.css
+   ===================================================== */
+
+/* ---------- Layar pemindai (kamera) ---------- */
+.scanner { position: fixed; inset: 0; z-index: 1000005; background: #0B1020; color: #fff; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); animation: fade .2s ease; }
+.sc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }
+.sc-top h2 { font-size: 16px; font-weight: 800; letter-spacing: -.01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-x { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 22px; line-height: 1; flex-shrink: 0; }
+.sc-view { position: relative; flex: 1; margin: 0 14px; border-radius: 22px; overflow: hidden; background: #111827; min-height: 240px; }
+.sc-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-frame { position: absolute; left: 10%; right: 10%; top: 28%; height: 40%; border: 2px solid rgba(164, 139, 255, .95); border-radius: 18px; box-shadow: 0 0 0 999px rgba(11, 16, 32, .5); pointer-events: none; }
+.sc-line { position: absolute; left: 12%; right: 12%; height: 2px; background: #A48BFF; box-shadow: 0 0 14px #A48BFF; animation: scline 1.9s ease-in-out infinite; pointer-events: none; }
+@keyframes scline { 0%, 100% { top: 30%; } 50% { top: 66%; } }
+.sc-nocam { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-size: 14px; line-height: 1.5; background: #111827; color: #E2E8F0; }
+.sc-bottom { padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); }
+.sc-say { min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.35; margin-bottom: 10px; }
+.sc-manual { display: flex; gap: 8px; }
+.sc-manual input { flex: 1; min-width: 0; padding: 13px 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .08); color: #fff; font-size: 15px; outline: none; }
+.sc-manual input::placeholder { color: rgba(255, 255, 255, .5); }
+.sc-manual input:focus { border-color: #A48BFF; }
+.sc-manual button { padding: 0 18px; border-radius: 14px; background: var(--primary); color: #fff; font-weight: 800; }
+.sc-note { font-size: 12px; opacity: .7; margin-top: 10px; text-align: center; line-height: 1.4; }
+
+/* ---------- Tombol scan ---------- */
+.scan-cta { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg, var(--primary), #8259FF); color: #fff; font-weight: 800; font-size: 14.5px; box-shadow: 0 8px 20px rgba(108, 71, 255, .28); margin-bottom: 12px; }
+.scan-cta svg { width: 20px; height: 20px; }
+.scan-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--primary); }
+.scan-link svg { width: 16px; height: 16px; }
+.field-scan { margin-top: 8px; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 12.5px; }
+.field-scan svg { width: 15px; height: 15px; }
+
+/* Tombol coba lagi saat kamera gagal dibuka */
+.sc-nocam > div { max-width: 320px; }
+.sc-nocam p { margin: 0; }
+.sc-retry { margin-top: 14px; padding: 10px 16px; border-radius: 12px; background: #fff; color: #111827; font-weight: 800; font-size: 13.5px; }
