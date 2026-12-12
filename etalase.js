@@ -12,8 +12,9 @@
   let busyPay = false;
 
   /* ---------- Gambar: diperkecil di perangkat sebelum disimpan ke database ---------- */
-  function resizeImage(file, max) {
+  function resizeImage(file, max, budget) {
     const maxSide = max || 640;
+    const limit = budget || 200000;
     return new Promise((resolve, reject) => {
       if (!file || !/^image\//.test(file.type)) return reject(new Error("File harus berupa gambar"));
       const url = URL.createObjectURL(file);
@@ -31,9 +32,9 @@
         ctx.drawImage(img, 0, 0, w, h);
         let q = 0.82;
         let out = c.toDataURL("image/jpeg", q);
-        while (out.length > 200000 && q > 0.4) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+        while (out.length > limit && q > 0.4) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
         URL.revokeObjectURL(url);
-        if (out.length > 280000) reject(new Error("Gambar masih terlalu besar, pilih gambar lain"));
+        if (out.length > limit * 1.4) reject(new Error("Gambar masih terlalu besar, pilih gambar lain"));
         else resolve(out);
       };
       img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Gambar tidak bisa dibaca, coba format JPG atau PNG")); };
