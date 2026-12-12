@@ -319,7 +319,7 @@
             <div class="right" style="color:${Number(sp.stok) <= Number(sp.stok_minimum) ? "var(--danger)" : "inherit"}">${num(sp.stok)} ${esc(sp.satuan || "")}</div></div>`).join("") : emptyState("Belum ada sparepart")}</div>`;
     }
 
-    return topbar("Laporan", "Periode " + (f.dari || "awal") + " s/d " + (f.sampai || "hari ini")) +
+    return topbar("Laporan", "Periode " + (f.dari || "awal") + " s/d " + (f.sampai || "hari ini"), '<button type="button" class="btn btn-primary btn-sm" data-act="lapCetak">' + svg("printer") + ' PDF</button>') +
       `<div class="content-inner">
          <div class="row2" style="margin-bottom:10px">
            <div class="field" style="margin:0"><label for="lap_dari">Dari</label><input class="input" type="date" id="lap_dari" value="${esc(f.dari)}" data-change="lapDari"></div>
