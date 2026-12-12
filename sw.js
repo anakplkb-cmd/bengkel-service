@@ -1,4 +1,4 @@
-const CACHE_NAME = "servismotor-v6";
+const CACHE_NAME = "servismotor-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./auth.css",
   "./scan.css",
   "./etalase.css",
+  "./laporan.css",
   "./config.js",
   "./db.js",
   "./icons.js",
@@ -20,6 +21,7 @@ const APP_SHELL = [
   "./opname.js",
   "./barcode.js",
   "./etalase.js",
+  "./laporan-cetak.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
